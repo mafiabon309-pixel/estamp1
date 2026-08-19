@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Services & Document Processing Portal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/live/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0f172a;
+            color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        header .logo span {
+            color: #fff;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #cbd5e1;
+        }
+
+        .services {
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #0f172a;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: left;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 2.2rem;
+            color: #38bdf8;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+            color: #0f172a;
+        }
+
+        .service-card p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .order-form-container {
+            background: #fff;
+            max-width: 750px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .order-form-container h3 {
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            border-color: #38bdf8;
+        }
+
+        .file-upload-box {
+            border: 2px dashed #cbd5e1;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+
+        .file-upload-box:hover {
+            border-color: #38bdf8;
+        }
+
+        .file-list {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #0284c7;
+            text-align: left;
+        }
+
+        .submit-btn {
+            background: #94a3b8;
+            color: #fff;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: not-allowed;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .submit-btn.active-btn {
+            background: #25d366;
+            cursor: pointer;
+        }
+        
+        .submit-btn.active-btn:hover {
+            background: #1ebe5d;
+        }
+
+        footer {
+            background: #020617;
+            color: #64748b;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Digital<span>Services</span></div>
+        <nav>
+            <a href="#" onclick="showHome()">Home</a>
+            <a href="#services">Services</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Online Documentation & Utility Services</h1>
+        <p>E-Stamp, LESCO, Sui Gas, Solar aur Document Preparation ke liye apni service select karein.</p>
+    </section>
+
+    <!-- Services Selection Cards (5 Options) -->
+    <section class="services" id="services">
+        <h2>Tamam Services</h2>
+        <div class="service-grid">
+            <div class="service-card" onclick="openForm('estamp')">
+                <i class="fa-solid fa-file-shield"></i>
+                <h3>1. E-Stamp Paper</h3>
+                <p>Issue Stamps to Citizen, Challan Form 32-A & AR-17, aur Low Denomination Challan.</p>
+            </div>
+            <div class="service-card" onclick="openForm('document')">
+                <i class="fa-solid fa-file-pen"></i>
+                <h3>2. Document Preparation</h3>
+                <p>Rent Agreement, Sale Agreement, Girvi Nama, Bayan Halfi, N.O.C aur mazeed tehrirein.</p>
+            </div>
+            <div class="service-card" onclick="openForm('solar')">
+                <i class="fa-solid fa-solar-panel"></i>
+                <h3>3. Solar Power Solutions</h3>
+                <p>Net-Metering File, 5kW-500kW systems, Meter Processing, aur Earthing & Boring.</p>
+            </div>
+            <div class="service-card" onclick="openForm('lesco')">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>4. LESCO Processing</h3>
+                <p>New Connection, Industrial Connection, Load Extension, Meter Shifting, aur Transfer files.</p>
+            </div>
+            <div class="service-card" onclick="openForm('suigas')">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <h3>5. Sui Gas Processing</h3>
+                <p>New Connection (Fast/Slow) aur Name Change (Cheing of name) ki saari requirements.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM 1: E-Stamp -->
+    <div id="form-estamp" class="order-form-container">
+        <h3>E-Stamp Paper Processing Form</h3>
+        <div class="form-group">
+            <label>Service Type Select Karein:</label>
+            <select id="estamp_type" onchange="checkFormValid()">
+                <option value="">-- Select Option --</option>
+                <option value="Issue Stamps to Citizen">Issue Stamps to Citizen</option>
+                <option value="Challan Form No. 32-A & AR-17">Challan Form No. 32-A & AR-17</option>
+                <option value="Challan Form (Low Denomination)">Challan Form (Low Denomination)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Applicant & Stamp Details (Tafseel/CNIC/Amount):</label>
+            <textarea id="estamp_details" rows="4" placeholder="Apna CNIC, District, Purpose aur maloomat yahan likhein..." oninput="checkFormValid()"></textarea>
+        </div>
+        <button type="button" id="btn-estamp" class="submit-btn" onclick="sendToWhatsApp('estamp')">WhatsApp Par Bhejein</button>
+    </div>
+
+    <!-- FORM 2: Document Preparation -->
+    <div id="form-document" class="order-form-container">
+        <h3>Document Preparation Form</h3>
+        <div class="form-group">
+            <label>Document Category Select Karein:</label>
+            <select id="doc_main_category" onchange="updateDocSubOptions(); checkFormValid();">
+                <option value="">-- Select Category --</option>
+                <option value="Rent Agreement">1. Rent Agreement (Kiraya Nama)</option>
+                <option value="Sale Agreement">2. Sale Agreement (Bayana)</option>
+                <option value="Girvi Nama">3. Girvi Nama</option>
+                <option value="Bayan Halfi">4. Bayan Halfi (Affidavit)</option>
+                <option value="Nikah Nama">5. Nikah Nama Registration</option>
+                <option value="Divorce Deed">6. Divorce Deed (Talaq Nama)</option>
+                <option value="N.O.C">7. N.O.C (No Objection Certificate)</option>
+                <option value="Other">Other Custom Document</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="doc_sub_group" style="display: none;">
+            <label>Sub-Category Select Karein:</label>
+            <select id="doc_sub_category" onchange="checkFormValid()">
+                <!-- Dynamic options inserted via JS -->
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Mazeed Tafseel / Tehrir Likhein:</label>
+            <textarea id="doc_text" rows="4" placeholder="Jo kuch bhi likhwana ya tyar karwana hai uski tafseel..." oninput="checkFormValid()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Pictures ya Files Upload Karein (Jitni marzi karein):</label>
+            <div class="file-upload-box" onclick="document.getElementById('doc_files').click()">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2rem; color: #38bdf8;"></i>
+                <p>Files / Pictures select karne ke liye click karein</p>
+                <input type="file" id="doc_files" multiple style="display: none;" onchange="displayFileNames('doc_files', 'doc_file_list')">
+            </div>
+            <div id="doc_file_list" class="file-list"></div>
+        </div>
+
+        <button type="button" id="btn-document" class="submit-btn" onclick="sendToWhatsApp('document')">WhatsApp Par Bhejein</button>
+    </div>
+
+    <!-- FORM 3: Solar Solutions -->
+    <div id="form-solar" class="order-form-container">
+        <h3>Solar Power Solutions Form</h3>
+        <div class="form-group">
+            <label>Solar Service Select Karein:</label>
+            <select id="solar_type" onchange="checkFormValid()">
+                <option value="">-- Select Service --</option>
+                <option value="Net-Metering File">Net-Metering File</option>
+                <option value="5kw 10kw 20kw 50kw System">5kw / 10kw / 20kw / 50kw System Installation</option>
+                <option value="100kw 200kw 300kw 500kw System">100kw - 500kw Commercial System</option>
+                <option value="Load Flow Studying Book">Load Flow Studying Book</option>
+                <option value="A.M.I Meter Processing">A.M.I Meter Processing</option>
+                <option value="System Installation">System Installation</option>
+                <option value="Earthing & Boring">Earthing & Boring</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Mazeed Tafseel (Load / Location):</label>
+            <textarea id="solar_notes" rows="3" placeholder="Apni zarurat ya capacity yahan likhein..." oninput="checkFormValid()"></textarea>
+        </div>
+        <button type="button" id="btn-solar" class="submit-btn" onclick="sendToWhatsApp('solar')">WhatsApp Par Bhejein</button>
+    </div>
+
+    <!-- FORM 4: LESCO Processing -->
+    <div id="form-lesco" class="order-form-container">
+        <h3>LESCO Processing Form</h3>
+        <div class="form-group">
+            <label>LESCO Service Select Karein:</label>
+            <select id="lesco_type" onchange="checkFormValid()">
+                <option value="">-- Select LESCO Service --</option>
+                <option value="New Connection Billi Ghar Single Phase">New Connection Billi Ghar Single Phase</option>
+                <option value="New Connection Three Phase">New Connection Three Phase</option>
+                <option value="Industrial Connection File">Industrial Connection File (B1, B2, B3)</option>
+                <option value="Zarai Tube Well Connection File">Zarai Tube Well Connection File</option>
+                <option value="Sui Gas Connection Billi / Commercial File">Sui Gas/Commercial Connection File</option>
+                <option value="Sui Gas Transmission File / Tausi">Sui Gas Transmission File / Tausi</option>
+                <option value="Kam Load File (EOL)">Kam Load File (EOL)</option>
+                <option value="A1, A2 Tariff Tabdili File">A1, A2 Tariff Tabdili File</option>
+                <option value="Transfer Connection Billi File">Transfer Connection Billi File</option>
+                <option value="Meter Shifting File">Meter Shifting File</option>
+                <option value="Transformer Pole Shifting File">Transformer Pole Shifting File</option>
+                <option value="Security Transfer File">Security Transfer File</option>
+                <option value="Commercial Plaza Ki Bak Tyar Warien Transformer File">Commercial Plaza Ki Bak Tyar Warien Transformer File (25-50-100-200 KVA)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Tafseel ya Reference No:</label>
+            <textarea id="lesco_notes" rows="3" placeholder="Reference number ya mazeed tafseel likhein..." oninput="checkFormValid()"></textarea>
+        </div>
+        <button type="button" id="btn-lesco" class="submit-btn" onclick="sendToWhatsApp('lesco')">WhatsApp Par Bhejein</button>
+    </div>
+
+    <!-- FORM 5: Sui Gas Processing -->
+    <div id="form-suigas" class="order-form-container">
+        <h3>Sui Gas Processing Form</h3>
+        <div class="form-group">
+            <label>Service Select Karein:</label>
+            <select id="suigas_main" onchange="updateSuiGasSub(); checkFormValid();">
+                <option value="">-- Select Service --</option>
+                <option value="New Connection">1. New Connection</option>
+                <option value="Cheing of Name">2. Changing of Name (Naam Tabdili)</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="suigas_sub_group" style="display: none;">
+            <label>Speed Type Select Karein:</label>
+            <select id="suigas_speed" onchange="checkFormValid()">
+                <option value="Fast">Fast Processing</option>
+                <option value="Slow">Normal / Slow Processing</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Zaruri Documents / Tasveerein Upload Karein:</label>
+            <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 5px;">(Registry copy, CNIC copy, Sui Gas bill copy, Bijli bill copy, Bayan Halfi etc.)</p>
+            <div class="file-upload-box" onclick="document.getElementById('suigas_files').click()">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2rem; color: #38bdf8;"></i>
+                <p>Documents ki pics upload karne ke liye click karein</p>
+                <input type="file" id="suigas_files" multiple style="display: none;" onchange="displayFileNames('suigas_files', 'suigas_file_list')">
+            </div>
+            <div id="suigas_file_list" class="file-list"></div>
+        </div>
+
+        <button type="button" id="btn-suigas" class="submit-btn" onclick="sendToWhatsApp('suigas')">WhatsApp Par Bhejein</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Professional Services Portal. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let currentForm = '';
+
+        function showHome() {
+            document.querySelectorAll('.order-form-container').forEach(f => f.style.display = 'none');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openForm(type) {
+            document.querySelectorAll('.order-form-container').forEach(f => f.style.display = 'none');
+            currentForm = type;
+            let target = document.getElementById('form-' + type);
+            if(target) {
+                target.style.display = 'block';
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+            checkFormValid();
+        }
+
+        function updateDocSubOptions() {
+            let mainCat = document.getElementById('doc_main_category').value;
+            let subGroup = document.getElementById('doc_sub_group');
+            let subSelect = document.getElementById('doc_sub_category');
+            
+            subSelect.innerHTML = '';
+            
+            if (mainCat === 'Rent Agreement') {
+                subGroup.style.display = 'block';
+                subSelect.innerHTML = `<option value="">-- Select Item --</option><option value="Gari">Gari (Vehicle)</option><option value="Dokan">Dokan (Shop)</option><option value="Other">Other</option>`;
+            } else if (mainCat === 'Sale Agreement') {
+                subGroup.style.display = 'block';
+                subSelect.innerHTML = `<option value="">-- Select Item --</option><option value="Baick">Bike (Motorcycle)</option><option value="Gari">Gari (Car)</option><option value="Other">Other</option>`;
+            } else if (mainCat === 'Girvi Nama') {
+                subGroup.style.display = 'block';
+                subSelect.innerHTML = `<option value="Khali Box">Khali Box / Custom Item</option>`;
+            } else {
+                subGroup.style.display = 'none';
+            }
+        }
+
+        function updateSuiGasSub() {
+            let main = document.getElementById('suigas_main').value;
+            let subGroup = document.getElementById('suigas_sub_group');
+            if (main === 'New Connection') {
+                subGroup.style.display = 'block';
+            } else {
+                subGroup.style.display = 'none';
+            }
+        }
+
+        function displayFileNames(inputId, listId) {
+            let input = document.getElementById(inputId);
+            let listContainer = document.getElementById(listId);
+            listContainer.innerHTML = '';
+
+            if (input.files.length > 0) {
+                let text = "<b>Selected Files:</b><ul>";
+                for (let i = 0; i < input.files.length; i++) {
+                    text += `<li>${input.files[i].name}</li>`;
+                }
+                text += "</ul>";
+                listContainer.innerHTML = text;
+            }
+            checkFormValid();
+        }
+
+        function checkFormValid() {
+            let btn = document.getElementById('btn-' + currentForm);
+            if (!btn) return;
+            let isValid = false;
+
+            if (currentForm === 'estamp') {
+                let val = document.getElementById('estamp_type').value;
+                if (val !== '') isValid = true;
+            } 
+            else if (currentForm === 'document') {
+                let main = document.getElementById('doc_main_category').value;
+                if (main !== '') isValid = true;
+            } 
+            else if (currentForm === 'solar') {
+                let sType = document.getElementById('solar_type').value;
+                if (sType !== '') isValid = true;
+            } 
+            else if (currentForm === 'lesco') {
+                let lType = document.getElementById('lesco_type').value;
+                if (lType !== '') isValid = true;
+            } 
+            else if (currentForm === 'suigas') {
+                let sMain = document.getElementById('suigas_main').value;
+                let filesCount = document.getElementById('suigas_files').files.length;
+                if (sMain !== '' || filesCount > 0) isValid = true;
+            }
+
+            if (isValid) {
+                btn.classList.add('active-btn');
+            } else {
+                btn.classList.remove('active-btn');
+            }
+        }
+
+        function sendToWhatsApp(type) {
+            let ownerWhatsApp = "923014661772";
+            let message = "";
+
+            if (type === 'estamp') {
+                let estType = document.getElementById('estamp_type').value;
+                let details = document.getElementById('estamp_details').value;
+                message = `*New E-Stamp Order*%0A- Option: ${estType}%0A- Details: ${details}`;
+            } 
+            else if (type === 'document') {
+                let main = document.getElementById('doc_main_category').value;
+                let sub = document.getElementById('doc_sub_category').value;
+                let text = document.getElementById('doc_text').value;
+                let fileInput = document.getElementById('doc_files');
+                let filesStr = fileInput.files.length > 0 ? `${fileInput.files.length} file(s) attached` : "Koi file nahi";
+                message = `*New Document Preparation*%0A- Category: ${main}%0A- Sub-Option: ${sub}%0A- Tehrir: ${text}%0A- Files: ${filesStr}`;
+            } 
+            else if (type === 'solar') {
+                let sType = document.getElementById('solar_type').value;
+                let notes = document.getElementById('solar_notes').value;
+                message = `*New Solar Service Inquiry*%0A- Service: ${sType}%0A- Notes: ${notes}`;
+            } 
+            else if (type === 'lesco') {
+                let lType = document.getElementById('lesco_type').value;
+                let lNotes = document.getElementById('lesco_notes').value;
+                message = `*New LESCO Processing Order*%0A- Service: ${lType}%0A- Notes: ${lNotes}`;
+            } 
+            else if (type === 'suigas') {
+                let sMain = document.getElementById('suigas_main').value;
+                let sSpeed = document.getElementById('suigas_speed').value;
+                let fileInput = document.getElementById('suigas_files');
+                let filesStr = fileInput.files.length > 0 ? `${fileInput.files.length} document file(s) attached` : "Files pending";
+                message = `*New Sui Gas Processing*%0A- Service: ${sMain}%0A- Speed: ${sSpeed}%0A- Documents: ${filesStr}`;
+            }
+
+            let url = `https://wa.me/${ownerWhatsApp}?text=${message}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
